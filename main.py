@@ -15,8 +15,8 @@ app = FastAPI()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
 
-@app.get("/items/")
-async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):
+@app.get(path="/items/")
+async def read_items(token: Annotated[str, Depends(dependency=oauth2_scheme)]) -> dict[str, str]:
     return {"token": token}
 
 
